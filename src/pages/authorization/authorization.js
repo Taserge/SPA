@@ -1,11 +1,12 @@
 import * as yup from 'yup';
-import { useEffect, useState } from 'react';
-import { useDispatch, useSelector, useStore } from 'react-redux';
+import { useState } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
 import { useForm } from 'react-hook-form';
 import { Link, Navigate } from 'react-router-dom';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { server } from '../../BFF';
-import { Input, H2, Button } from '../../components';
+import { useResetForm } from '../../hooks';
+import { Input, H2, Button, AuthFormError } from '../../components';
 import { setUser } from '../../actions';
 import styled from 'styled-components';
 import { selectUserRole } from '../../selectors';
@@ -23,7 +24,7 @@ const authFormSchema = yup.object().shape({
 		.required('Заполните поле "пароль"')
 		.matches(
 			/^[\w#%]+$/,
-			'Неверно заполнено поле "пароль. Допускаются буквы, цифры и знаки - "#, $""',
+			'Неверно заполнено поле "пароль". Допускаются буквы, цифры и знаки - "#, %"',
 		)
 		.min(6, 'Неверно заполнено поле пароль. Минимум 6 символов')
 		.max(30, 'Неверно заполнено поле пароль. Максимум 30 символов'),
@@ -34,13 +35,6 @@ const StyledLink = styled(Link)`
 	text-decoration: underline;
 	margin: 20px 0;
 	font-size: 18px;
-`;
-
-const ErrorMessage = styled.div`
-	margin: 10px 0 0;
-	padding: 10px;
-	font-size: 18px;
-	background-color: #fcadad;
 `;
 
 const AuthorizationContainer = ({ className }) => {
@@ -60,22 +54,10 @@ const AuthorizationContainer = ({ className }) => {
 	const [serverError, setServerError] = useState(null);
 
 	const dispatch = useDispatch();
-	const store = useStore();
 
 	const roleId = useSelector(selectUserRole);
 
-	useEffect(() => {
-		let currentWaslogout = store.getState().app.wasLogout;
-
-		return store.subscribe(() => {
-			let previousWasLogout = currentWaslogout;
-			currentWaslogout = store.getState().app.wasLogout;
-
-			if (currentWaslogout !== previousWasLogout) {
-				reset();
-			}
-		});
-	}, [reset, store]);
+	useResetForm(reset);
 
 	const onSubmit = ({ login, password }) => {
 		server.authorize(login, password).then(({ error, res }) => {
@@ -116,7 +98,7 @@ const AuthorizationContainer = ({ className }) => {
 				<Button type="submit" disabled={!!formError}>
 					Авторизоваться
 				</Button>
-				{errorMessage && <ErrorMessage>{errorMessage}</ErrorMessage>}
+				{errorMessage && <AuthFormError>{errorMessage}</AuthFormError>}
 				<StyledLink to="/register">Регистрация</StyledLink>
 			</form>
 		</div>

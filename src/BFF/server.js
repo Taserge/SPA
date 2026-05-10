@@ -35,16 +35,16 @@ export const server = {
 	},
 
 	async register(regLogin, regPassword) {
-		const user = getUser(regLogin);
+		const exsitedUser = await getUser(regLogin);
 
-		if (user) {
+		if (exsitedUser) {
 			return {
 				error: 'Такой логин уже занят',
 				res: null,
 			};
 		}
 
-		await addUser(regLogin, regPassword);
+		const user = await addUser(regLogin, regPassword);
 
 		return {
 			error: null,
