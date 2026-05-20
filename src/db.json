@@ -105,6 +105,59 @@
       "published_at": "2011-09-01"
     }
   ],
-  "comments": [],
+  "comments": [
+    {
+      "author_id": "001",
+      "post_id": "001",
+      "published_at": "2045-05-03 03:02",
+      "content": "Первый комментарий",
+      "id": "CXKr54bZkM0"
+    },
+    {
+      "author_id": "001",
+      "post_id": "001",
+      "published_at": "2037-07-12 10:58",
+      "content": "ц",
+      "id": "iwZjyqCnS2c"
+    },
+    {
+      "author_id": "001",
+      "post_id": "001",
+      "published_at": "2047-01-27 09:34",
+      "content": "й",
+      "id": "CTrNnv4lKA0"
+    },
+    {
+      "author_id": "001",
+      "post_id": "001",
+      "published_at": "2048-03-25 15:59",
+      "content": "кок сак",
+      "id": "WYuAGWckkWQ"
+    }
+  ],
+  "sessions": [
+    {
+      "hash": "vtvlbk6xxp",
+      "user": {
+        "id": "001",
+        "login": "tasich",
+        "password": "qwerty123",
+        "registeredAt": "2020-10-20",
+        "roleId": 0
+      },
+      "id": "Rh-ZRP1LWfs"
+    },
+    {
+      "hash": "p7gvch13uyc",
+      "user": {
+        "id": "001",
+        "login": "tasich",
+        "password": "qwerty123",
+        "registeredAt": "2020-10-20",
+        "roleId": 0
+      },
+      "id": "2u4Q_QAYPok"
+    }
+  ],
   "$schema": "./node_modules/json-server/schema.json"
 }
