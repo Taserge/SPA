@@ -15,7 +15,7 @@ export const fetchPost = async (postId) => {
 			author: user?.login,
 		};
 	});
-	console.log('commentsWithAuthor', commentsWithAuthor);
+
 	return {
 		error: null,
 		res: {
