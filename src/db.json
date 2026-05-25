@@ -186,6 +186,17 @@
         "roleId": 0
       },
       "id": "YW5emq-aJog"
+    },
+    {
+      "hash": "jojsv08y4b",
+      "user": {
+        "id": "001",
+        "login": "tasich",
+        "password": "qwerty123",
+        "registeredAt": "2020-10-20",
+        "roleId": 0
+      },
+      "id": "Rt362TAdg-Q"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
