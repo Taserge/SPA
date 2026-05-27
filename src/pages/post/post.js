@@ -5,7 +5,7 @@ import { PostContent, Comments, PostForm } from './components';
 import { Error, PrivateContent } from '../../components';
 import { loadPostAsync, RESET_POST_DATA } from '../../actions';
 import { useServerRequest } from '../../hooks';
-import { selectPost, selectUserRole } from '../../selectors';
+import { selectPost } from '../../selectors';
 import { ROLE } from '../../constants';
 import styled from 'styled-components';
 
