@@ -208,6 +208,17 @@
         "roleId": 0
       },
       "id": "Wx1_AG4mQy0"
+    },
+    {
+      "hash": "0d0njmpw81wd",
+      "user": {
+        "id": "001",
+        "login": "tasich",
+        "password": "qwerty123",
+        "registeredAt": "2020-10-20",
+        "roleId": 0
+      },
+      "id": "sqIZ8RBBe_o"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
