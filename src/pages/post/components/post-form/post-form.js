@@ -7,6 +7,7 @@ import { savePostAsync } from '../../../../actions';
 import { sanitizeContent } from './utils';
 import { SpecialPanel } from '../special-panel/special-panel';
 import styled from 'styled-components';
+import { PROP_TYPE } from '../../../../constants';
 
 const PostFormContainer = ({
 	className,
@@ -45,16 +46,10 @@ const PostFormContainer = ({
 		<div className={className}>
 			<Input
 				value={imageUrlValue}
-				defaultValue={imageUrl}
 				placeholder="Ссылка на изображение..."
 				onChange={onImageChange}
 			/>
-			<Input
-				value={titleValue}
-				defaultValue={title}
-				placeholder="Заголовок..."
-				onChange={onTitleChange}
-			/>
+			<Input value={titleValue} placeholder="Заголовок..." onChange={onTitleChange} />
 			<SpecialPanel
 				id={id}
 				publishedAt={publishedAt}
@@ -88,3 +83,7 @@ export const PostForm = styled(PostFormContainer)`
 		white-space: pre-line;
 	}
 `;
+
+PostForm.propTypes = {
+	post: PROP_TYPE.POST.isRequired,
+};
